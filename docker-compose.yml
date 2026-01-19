@@ -1,0 +1,10 @@
+name : postman-clone
+services:
+  db:
+    image: postgres:latest
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: postman_clone
+    ports:
+      - "5432:5432"
