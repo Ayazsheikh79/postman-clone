@@ -5,7 +5,9 @@ declare global {
 }
 
 const db = globalThis.prisma || new PrismaClient({
-    log: ["query", "info", "warn", "error"],
+    log: process.env.NODE_ENV === "development"
+        ? ["query", "info", "warn", "error"]
+        : ["warn", "error"],
 })
 
 if (process.env.NODE_ENV === "development") {
